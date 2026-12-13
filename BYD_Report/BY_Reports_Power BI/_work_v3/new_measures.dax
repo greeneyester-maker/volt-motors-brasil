@@ -1,0 +1,40 @@
+// Cole cada medida em uma nova medida da tabela @Medidas (formato conforme indicado).
+
+// 1) Share Volume Clientes %
+// Formato: Porcentagem
+Share Volume Clientes % =
+DIVIDE([Volume Realizado], CALCULATE([Volume Realizado], ALL(dClientes)))
+
+// 2) Concentracao Top-3 %   (denominador = volume total de todos os clientes)
+// Formato: Porcentagem
+Concentracao Top-3 % =
+DIVIDE(
+    SUMX(
+        TOPN(3, ADDCOLUMNS(VALUES(dClientes[Nome_Cliente_Grupo]), "V", [Volume Realizado]), [V], DESC),
+        [V]
+    ),
+    CALCULATE([Volume Realizado], ALL(dClientes))
+)
+
+// 3) Contas Ativas
+// Formato: Numero inteiro
+Contas Ativas =
+DISTINCTCOUNT(dClientes[ID_Cliente])
+
+// 4) Pareto Clientes % (acumulado por cliente)
+// Formato: Porcentagem
+Pareto Clientes % =
+VAR cur = [Volume Realizado]
+VAR tot = CALCULATE([Volume Realizado], ALL(dClientes))
+VAR ranked = FILTER(ALL(dClientes[Nome_Cliente_Grupo]), [Volume Realizado] >= cur)
+RETURN DIVIDE(SUMX(ranked, [Volume Realizado]), tot)
+
+// 5) Ocupacao Planta Mais Ocupada %
+// Formato: Porcentagem
+Ocupacao Planta Mais Ocupada % =
+MAXX(VALUES(dPlantas[ID_Planta]), [Utilizacao Capacidade])
+
+// 6) Delta Receita Produto R$
+// Formato: Moeda (R$)
+Delta Receita Produto R$ =
+[Receita Realizada] - [Receita Ano Anterior Estimada]

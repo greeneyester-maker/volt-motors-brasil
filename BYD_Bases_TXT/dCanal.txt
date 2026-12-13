@@ -1,0 +1,4 @@
+﻿ID_Canal	Canal_Venda	Descricao_Operacional	Share_Target_2026_Pct
+CAN01	Varejo Concessionárias (B2C)	Venda ao consumidor final via rede oficial de >200 concessionárias	0.6
+CAN02	Venda Direta & Frotas (B2B)	Locadoras, frotistas corporativos, mobilidade por app e PCD/táxi	0.35
+CAN03	Comerciais Pesados & Licitações	Prefeituras, transporte coletivo urbano e logística pesada	0.05

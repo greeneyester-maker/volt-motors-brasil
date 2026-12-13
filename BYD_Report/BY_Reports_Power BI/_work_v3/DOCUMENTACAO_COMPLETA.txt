@@ -1,0 +1,825 @@
+================================================================================
+DOCUMENTACAO COMPLETA - PROJETO BYD BUSINESS COCKPIT v3
+================================================================================
+Gerado em: 27/11/2026
+Autor da execucao: agente OpenCode (Beam)
+Objetivo: atualizar o relatorio "BYD_Business Cockpit_Final.pbix" para usar a
+fonte de dados "BYD_DataWarehouse_StarSchema_BI-v3.xlsx", preservando a
+estrutura de tabelas/medidas do "BYD_Business Cockpit.pbix" (referencia) e
+religando os visuais.
+
+================================================================================
+1. VISAO GERAL E OBJETIVO
+================================================================================
+Entrada (fontes):
+  - C:\...\BYD_Report\BY_Reports_Power BI\BYD_Business Cockpit_Final.pbix
+      (relatorio com 6 paginas / 75 visuais, modelo antigo e nao relacionado)
+  - C:\...\BYD_Report\BY_Reports_Power BI\BYD_Business Cockpit.pbix
+      (referencia: contem a estrutura exata de tabelas/medidas/relacionamentos)
+  - C:\...\BYD_Bases\BYD_DataWarehouse_StarSchema_BI-v3.xlsx
+      (fonte de dados star schema v3)
+
+Saida:
+  - C:\...\BYD_Report\BY_Reports_Power BI\BYD_Business Cockpit_v3.pbix
+  - Backup em _backup_2026-11-27\
+  - Artefatos em _work_v3\
+
+Decisoes do usuario:
+  - Gerar arquivo novo (v3), original intacto.
+  - Manter nomes do modelo de referencia ([WMAPE], [OTIF], dModelo[Modelo]...).
+  - Remover + criar aproximacoes apenas onde faz sentido.
+  - Converter granularidade semanal para mensal/trimestre.
+  - Pagina "Governanca" vira documentacao do modelo (star schema + cenarios).
+  - Execucao pelo agente.
+
+================================================================================
+2. DIAGNOSTICO INICIAL
+================================================================================
+Arquivos na pasta BY_Reports_Power BI:
+  BYD_Business Cockpit - Copia.pbix   394070  (27/11/2026)
+  BYD_Business Cockpit.csv             51348  (export DAX Studio: INFO.VIEW.MEASURES)
+  BYD_Business Cockpit.pbix           394070  (referencia: modelo)
+  BYD_Business Cockpit.vpax               33  (vazio)
+  BYD_Business Cockpit_Final.pbix     260479  (relatorio antigo)
+
+O .pbix e um pacote ZIP (Open Packaging Conventions). Estrutura interna:
+  Version, [Content_Types].xml, DiagramLayout, Settings, Metadata,
+  SecurityBindings, DataModel (ABF compactado em XPress9), DAXQueries/*,
+  Report/definition/** (JSON do relatorio), Report/StaticResources/*.
+
+O relatorio Final usa um modelo TOTALMENTE diferente do v3:
+  Tabelas antigas: dCalendario, dCliente, dLocalidade, dProduto,
+  fData_Quality, fDemanda_Forecast, fSupply_Estoque, fVendas_Cliente,
+  Medidas, Transferencia DRP, dGlossario.
+  Campos: dCalendario.Mes/Semana_ISO, dCliente.Canal/Nome_Cliente,
+  dLocalidade.Regiao/Nome_Unidade, dProduto.Categoria/Classificacao_ABC/XYZ/
+  Nome_Produto/SKU_ID/Shelf_Life_Dias, fDemanda_Forecast.Canal, etc.
+  Medidas antigas: WMAPE %, OTIF %, DOS - Dias de Cobertura, FVA (p.p.),
+  Veredito S&OP, Causa Raiz/Acao Recomendada, Risco Shelf-Life, etc.
+
+O modelo de referencia (BYD_Business Cockpit.pbix) tem uma unica pagina vazia
+("Pagina 1") e o modelo correto: 14 tabelas, 14 relacionamentos, 109 medidas.
+
+================================================================================
+3. ANALISE DA FONTE v3 (xlsx)
+================================================================================
+Sheets (14):
+  1  dCalendario                  24 linhas
+  2  dModelo                      14 linhas
+  3  dClientes                    19 linhas
+  4  dPlantas                      5 linhas
+  5  dRegional                     5 linhas
+  6  dCanal                        3 linhas
+  7  dConcorrentes                10 linhas
+  8  Fato_Vendas_SOP_DRE        4752 linhas
+  9  Fato_Producao_Industrial     93 linhas
+ 10  Fato_Logistica_Estoque      550 linhas
+ 11  Fato_MarketShare_Concorrencia 20 linhas
+ 12  Fato_Global_BYD              14 linhas
+ 13  Cenarios_Tradeoff             3 linhas
+ 14  Modelo_Relacionamentos_Star  14 linhas (documentacao)
+
+Colunas por tabela (cabecalho):
+  dCalendario: ID_Data | Data_Competencia | Ano | Mes_Num | Mes_Nome | Mes_Ano |
+    Trimestre | Semestre | Flag_Realizado | Flag_YTD_Out | Dias_Uteis_Mes
+  dModelo: ID_Modelo | Modelo | Marca | Familia_Linha | Categoria_Veiculo |
+    Segmento | Propulsao | Origem_Producao | ID_Planta_Principal |
+    Preco_Publico_BRL | Custo_Padrao_Unit_BRL | Margem_Bruta_Padrao_Pct
+  dClientes: ID_Cliente | Nome_Cliente_Grupo | Tipo_Cliente | ID_Canal_Padrao |
+    ID_Regional_Sede | Qtd_Lojas_Operadas | Tier_Estrategico |
+    Desconto_Contratual_Pct | Prazo_Pagamento_Dias
+  dPlantas: ID_Planta | Nome_Planta | Cidade | UF | Pais | Ano_Inicio |
+    Status_Operacional | Capacidade_Nominal_Ano | Empregos_Diretos | Escopo_Produtivo
+  dRegional: ID_Regional | Regional_Comercial | Estados_Cobertos |
+    Hub_Logistico_Principal | Qtd_Lojas_Auto_Oficial |
+    Qtd_Lojas_Comerciais_B2B | Lead_Time_Medio_Dias
+  dCanal: ID_Canal | Canal_Venda | Descricao_Operacional | Share_Target_2026_Pct
+  dConcorrentes: ID_Montadora | Montadora | Grupo_Automotivo | Origem_Matriz |
+    Foco_Eletrificacao | Flag_BYD
+  Fato_Vendas_SOP_DRE: ID_Data | ID_Modelo | ID_Cliente | ID_Regional | ID_Canal |
+    Volume_Forecast_SOP | Volume_Realizado | Volume_Ano_Anterior |
+    Preco_Unitario_Liquido_BRL | Custo_Unitario_CMV_BRL |
+    Receita_Forecast_BRL | Receita_Realizada_BRL | CMV_Realizado_BRL |
+    Margem_Bruta_Realizada_BRL
+  Fato_Producao_Industrial: ID_Data | ID_Planta | ID_Modelo |
+    Capacidade_Instalada_Mes | Producao_Planejada_MPS | Producao_Realizada |
+    Volume_Nacionalizado | Indice_Nacionalizacao_Pct | Horas_Disponiveis |
+    Horas_Operadas | OEE_Eficiencia_Pct
+  Fato_Logistica_Estoque: ID_Data | ID_Regional | ID_Modelo |
+    Estoque_Patio_Unidades | Estoque_Transito_Maritimo | Demanda_Diaria_Media |
+    DOS_Dias_Cobertura | Pedidos_Entregues_Prazo | Pedidos_Totais | OTIF_Pct |
+    Custo_Logistico_Total_BRL
+  Fato_MarketShare_Concorrencia: ID_Data | ID_Montadora | Posicao_Ranking |
+    Emplacamentos_Geral | Mercado_Total_Geral_Mes | Market_Share_Geral_Pct |
+    Emplacamentos_Varejo | Mercado_Total_Varejo_Mes | Share_Varejo_Pct
+  Fato_Global_BYD: ID_Data | ID_Modelo | Tipo_Registro | Escopo_Geografico |
+    Item_Descricao | Volume_Global_Unidades | Variacao_YoY_Pct | Fonte_NotebookLM
+  Cenarios_Tradeoff: ID_Cenario | Nome_Cenario | Premissa_Nacionalizacao_Camacari |
+    Impacto_Receita_BRL | Impacto_Margem_p_p | DOS_Projetado | Recomendacao_Executiva
+  Modelo_Relacionamentos_Star: Tabela_Dimensao_1 | Chave_Primaria_PK |
+    Tabela_Fato_Muitos | Chave_Estrangeira_FK | Cardinalidade |
+    Direcao_Filtro | Regra_Calculo_DAX
+
+Relacionamentos (14, todos 1:* e direcao unica Dim -> Fato):
+  dCalendario.ID_Data -> Fato_Vendas_SOP_DRE.ID_Data
+  dCalendario.ID_Data -> Fato_Producao_Industrial.ID_Data
+  dCalendario.ID_Data -> Fato_Logistica_Estoque.ID_Data
+  dCalendario.ID_Data -> Fato_MarketShare_Concorrencia.ID_Data
+  dCalendario.ID_Data -> Fato_Global_BYD.ID_Data
+  dModelo.ID_Modelo -> Fato_Vendas_SOP_DRE.ID_Modelo
+  dModelo.ID_Modelo -> Fato_Producao_Industrial.ID_Modelo
+  dModelo.ID_Modelo -> Fato_Logistica_Estoque.ID_Modelo
+  dClientes.ID_Cliente -> Fato_Vendas_SOP_DRE.ID_Cliente
+  dRegional.ID_Regional -> Fato_Vendas_SOP_DRE.ID_Regional
+  dRegional.ID_Regional -> Fato_Logistica_Estoque.ID_Regional
+  dPlantas.ID_Planta -> Fato_Producao_Industrial.ID_Planta
+  dCanal.ID_Canal -> Fato_Vendas_SOP_DRE.ID_Canal
+  dConcorrentes.ID_Montadora -> Fato_MarketShare_Concorrencia.ID_Montadora
+  Cenarios_Tradeoff: desconectada (usada como slicer de cenario)
+
+Medidas (109) exportadas em BYD_Business Cockpit.csv (tabela @Medidas).
+Verificacao: todas as colunas referenciadas nas 109 medidas existem na v3,
+EXCETO a tabela dMetas (Indicador, Meta), que nao esta na v3 e precisa ser
+criada como tabela DAX (calculated table).
+
+Integridade referencial: todos os ID_Data dos fatos existem em dCalendario.
+Fato_Global_BYD tem 8 linhas com celula vazia (Variacao_YoY_Pct/Fonte).
+Fato_MarketShare tem apenas 2 meses (Out/25 e Out/26).
+Fato_Producao tem apenas PLT01/PLT02/PLT03 (sem PLT00/PLT04).
+
+================================================================================
+4. ANALISE DO RELATORIO FINAL (paginas e visuais)
+================================================================================
+6 paginas, 75 visuais. Campos usados (queryRef):
+  dCalendario.Mes, dCalendario.Nome_Mes, dCalendario.Semana_ISO
+  dCliente.Canal, dCliente.Nome_Cliente
+  dLocalidade.Regiao, dLocalidade.Nome_Unidade
+  dProduto.Categoria, dProduto.Classificacao_ABC, dProduto.Classificacao_XYZ,
+    dProduto.Nome_Produto, dProduto.SKU_ID, dProduto.Shelf_Life_Dias
+  fData_Quality.Data_Carga/Pipeline_Origem/Status_Carga/Registros_Lidos/
+    Latencia_Minutos/Motivo_Falha
+  fDemanda_Forecast.Canal
+  Transferencia DRP.Transferencia DRP
+  Medidas: 31 medidas (WMAPE %, OTIF %, DOS - Dias de Cobertura,
+    Forecast Bias %, Aderencia MPS %, Ocupacao Capacidade %, Receita Liquida R$,
+    Volume Faturado (Sell-In), etc.)
+
+================================================================================
+5. MODELO DE REFERENCIA (BYD_Business Cockpit.pbix)
+================================================================================
+- 1 pagina vazia ("Pagina 1").
+- DataModel (ABF compactado XPress9) contem o modelo completo.
+- Tabela de medidas: "@Medidas" (hidden).
+- dMetas existe no modelo (referenciada pelas medidas Meta *).
+- Cenarios_Tradeoff existe no modelo (referenciada pelas medidas de cenario).
+
+================================================================================
+6. MAPEAMENTO CAMPO-A-CAMPO (old -> new)
+================================================================================
+DIMENSOES:
+  dCalendario.Mes            -> dCalendario.Mes_Ano
+  dCalendario.Nome_Mes       -> dCalendario.Mes_Nome
+  dCalendario.Semana_ISO     -> dCalendario.Trimestre (granularidade mensal)
+  dCliente.Canal             -> dCanal.Canal_Venda
+  dCliente.Nome_Cliente      -> dClientes.Nome_Cliente_Grupo
+  dLocalidade.Regiao         -> dRegional.Regional_Comercial
+  dLocalidade.Nome_Unidade   -> dRegional.Regional_Comercial
+  dProduto.Categoria         -> dModelo.Categoria_Veiculo
+  dProduto.Nome_Produto      -> dModelo.Modelo
+  dProduto.SKU_ID            -> dModelo.ID_Modelo
+  fDemanda_Forecast.Canal    -> dCanal.Canal_Venda
+
+MEDIDAS (old -> new):
+  Indice Total Faturado      -> Receita Realizada
+  Share Volume Clientes %   -> Share Volume Clientes % (nova)
+  Concentracao Top-3 %      -> Concentracao Top-3 % (nova)
+  Contas Ativas             -> Contas Ativas (nova)
+  Delta Volume Produto %    -> YoY Volume Percentual
+  Volume Faturado (Sell-In) -> Volume Realizado
+  Delta Receita Produto R$  -> Delta Receita Produto R$ (nova)
+  Pareto Clientes %         -> Pareto Clientes % (nova)
+  Receita Liquida R$        -> Receita Realizada
+  Volume Fat Forecast (...) -> Volume Forecast Base
+  WMAPE %                   -> WMAPE
+  Forecast Bias %           -> Forecast Bias
+  Veredito S&OP             -> Classe Acuracia
+  DOS - Dias de Cobertura   -> DOS Medio Ponderado
+  OTIF %                    -> OTIF
+  Aderencia MPS %           -> Aderencia MPS
+  Ocupacao Capacidade %     -> Utilizacao Capacidade
+  Ocupacao Planta Mais Ocupada % -> Ocupacao Planta Mais Ocupada % (nova)
+  Saldo Projetado DRP       -> Cobertura Producao vs Vendas
+
+REMOVIDOS (sem base factual):
+  Indice Baseline Estrutural, Share Promo %, WMAPE Estatistico %,
+  Share Promo Lift %, Demanda Irrestrita (est.), Sell-Out (proxy),
+  FVA (p.p.), Baseline Demanda, Promo Lift, Risco Shelf-Life R$,
+  Lotes Risco Shelf-Life (Un), Severidade S&OP, Causa Raiz S&OP,
+  Acao Recomendada S&OP, Classificacao_ABC, Classificacao_XYZ,
+  Shelf_Life_Dias, fData_Quality.*, Transferencia DRP, slicer Semana_ISO
+  (convertido para Trimestre).
+
+IDENTIDADE (medidas que existem em ambos com o mesmo nome):
+  Todas as 109 medidas do CSV que coincidem com nomes do novo modelo
+  (Receita Realizada, Margem Bruta Realizada, Volume Realizado, etc.)
+  recebem mapeamento identidade (Medidas -> @Medidas).
+
+================================================================================
+7. MEDIDAS NOVAS (6) - DAX
+================================================================================
+// 1) Share Volume Clientes %   (formato: Porcentagem)
+Share Volume Clientes % =
+DIVIDE([Volume Realizado], CALCULATE([Volume Realizado], ALL(dClientes)))
+
+// 2) Concentracao Top-3 %      (formato: Porcentagem)
+Concentracao Top-3 % =
+DIVIDE(
+    SUMX(
+        TOPN(3, ADDCOLUMNS(VALUES(dClientes[Nome_Cliente_Grupo]), "V", [Volume Realizado]), [V], DESC),
+        [V]
+    ),
+    [Volume Realizado]
+)
+
+// 3) Contas Ativas             (formato: Inteiro)
+Contas Ativas =
+DISTINCTCOUNT(dClientes[ID_Cliente])
+
+// 4) Pareto Clientes %         (formato: Porcentagem)
+Pareto Clientes % =
+VAR cur = [Volume Realizado]
+VAR tot = CALCULATE([Volume Realizado], ALL(dClientes))
+VAR ranked = FILTER(ALL(dClientes[Nome_Cliente_Grupo]), [Volume Realizado] >= cur)
+RETURN DIVIDE(SUMX(ranked, [Volume Realizado]), tot)
+
+// 5) Ocupacao Planta Mais Ocupada %  (formato: Porcentagem)
+Ocupacao Planta Mais Ocupada % =
+MAXX(VALUES(dPlantas[ID_Planta]), [Utilizacao Capacidade])
+
+// 6) Delta Receita Produto R$  (formato: Moeda R$)
+Delta Receita Produto R$ =
+[Receita Realizada] - [Receita Ano Anterior Estimada]
+
+dMetas (tabela DAX a criar):
+  Indicador | Meta
+  Margem Bruta    | 0.215
+  OEE             | 0.85
+  OTIF            | 0.95
+  Nacionalizacao  | 0.52
+  Aderencia MPS   | 0.95
+
+================================================================================
+8. PROBLEMAS ENCONTRADOS E CORRECOES
+================================================================================
+Problema 1: Arquivo corrompido (MashupValidationError) - versao 1
+  Causa: troca do DataModel (mashup) do Final pelo da referencia via zip.
+  Correcao: NAO trocar o DataModel. Manter o DataModel byte-idêntico a um
+  arquivo valido e trocar apenas a camada de relatorio (Report/).
+
+Problema 2: Arquivo corrompido (FileOpenError) - versao 2
+  Causa A: [Content_Types].xml sem declaracao de jpg e dax.
+  Causa B: DataModel rezipado com DEFLATE (precisa ser STORED).
+  Causa C: DataModel nao era a ultima entrada do zip.
+  Correcoes:
+    - Content_Types copiado do Final (com jpg + dax) e sem BOM.
+    - DataModel copiado byte-a-byte (shutil.copy2 / zr.read + writestr com
+      compress_type=0 STORED).
+    - DataModel escrito como ULTIMA entrada do zip.
+    - Ordem das entradas replicada da original (Version, Content_Types, ...).
+
+Problema 3: referencias antigas remanescentes
+  Tratado pelo rebind.py: remocao de campos nao mapeaveis e de visuais
+  inteiramente nao mapeaveis (12 visuais removidos).
+
+================================================================================
+9. PASSO A PASSO COMPLETO DA EXECUCAO
+================================================================================
+Fase 0 - Backup
+  1. Criar pasta _backup_2026-11-27.
+  2. Copiar os 3 PBIX + CSV + xlsx para o backup.
+
+Fase 1 - Analise (leitura)
+  3. Descompactar os 2 PBIX em temp (ex_final, ex_ref).
+  4. Ler workbook.xml da v3 -> 14 sheets, cabecalhos.
+  5. Ler CSV de medidas (109) e validar colunas contra a v3 (apenas dMetas ausente).
+  6. Ler pages/visuals do Final -> 6 paginas, 75 visuais, campos usados.
+  7. Ler DiagramLayout do Final e da referencia.
+
+Fase 2 - Rebinding (rebind.py)
+  8. Descompactar Final e referencia em temp.
+  9. Base = copia da referencia (modelo valido).
+  10. Substituir a pasta Report/ pela do Final (rebind).
+  11. Aplicar MAPPING (old -> new) em todos os JSON do Report.
+  12. Remover itens de consulta nao mapeaveis (is_removable_item).
+  13. Remover visuais que ficaram sem campo mapeavel (12).
+  14. Gerar rebind_log.txt.
+
+Fase 3 - Repack (repack.py)
+  15. Escrever entradas da referencia (exceto Report/, Content_Types, DataModel).
+  16. Escrever [Content_Types].xml do Final (sem BOM).
+  17. Escrever todos os arquivos de Report/ (rebind) com DEFLATED.
+  18. Escrever DataModel por ultimo (STORED, byte-idêntico).
+  19. Gerar BYD_Business Cockpit_v3.pbix.
+
+Fase 4 - Artefatos
+  20. Criar new_measures.dax, add_measures.cs, runbook.md.
+  21. Copiar artefatos para _work_v3.
+
+Fase 5 - Validacao
+  22. zip test, parse JSON, content-types, md5 DataModel, ordem de entradas.
+  23. Verificacao de refs antigas remanescentes (falso positivo esclarecido).
+
+Fase 6 - Passos manuais (usuario)
+  24. Abrir no Power BI Desktop, verificar fonte, atualizar.
+  25. Adicionar 6 medidas (TE ou manual).
+  26. Validar visuais, ajustar titulos/slicers, substituir logo.
+  27. Confirmar dMetas.
+
+================================================================================
+10. CODIGO: rebind.py (completo)
+================================================================================
+"""
+import json, os, shutil, zipfile, csv, re
+
+BASE = "C:/Users/Note HP/Desktop/Cabral/BYD/BYD_Report/BY_Reports_Power BI"
+WORK = os.path.join(BASE, "BYD_Business Cockpit_v3.pbix")
+FINAL = os.path.join(BASE, "BYD_Business Cockpit_Final.pbix")
+REF   = os.path.join(BASE, "BYD_Business Cockpit.pbix")
+TMP   = "C:/Users/Note HP/AppData/Local/Temp/opencode"
+EXF   = os.path.join(TMP, "ex_final")
+EXR   = os.path.join(TMP, "ex_ref")
+EXW   = os.path.join(TMP, "ex_work")
+
+for d in (EXF, EXR, EXW):
+    if os.path.exists(d):
+        shutil.rmtree(d)
+    os.makedirs(d)
+
+def unzip(src, dst):
+    with zipfile.ZipFile(src) as z:
+        z.extractall(dst)
+
+unzip(FINAL, EXF)
+unzip(REF,   EXR)
+
+shutil.copy2(REF, WORK)
+unzip(WORK, EXW)
+
+repw = os.path.join(EXW, "Report")
+if os.path.exists(repw):
+    shutil.rmtree(repw)
+shutil.copytree(os.path.join(EXF, "Report"), repw)
+
+NEW_MEASURES = set()
+with open(os.path.join(BASE, "BYD_Business Cockpit.csv"), newline="", encoding="utf-16") as f:
+    for row in csv.DictReader(f, delimiter=";"):
+        if row and row.get("Name"):
+            NEW_MEASURES.add(row["Name"].strip().lstrip("\ufeff"))
+
+MEASURE_MAP = {
+    "Indice Total Faturado": "Receita Realizada",
+    "Share Volume Clientes %": "Share Volume Clientes %",
+    "Concentracao Top-3 %": "Concentracao Top-3 %",
+    "Contas Ativas": "Contas Ativas",
+    "Delta Volume Produto %": "YoY Volume Percentual",
+    "Volume Faturado (Sell-In)": "Volume Realizado",
+    "Delta Receita Produto R$": "Delta Receita Produto R$",
+    "Pareto Clientes %": "Pareto Clientes %",
+    "Receita Liquida R$": "Receita Realizada",
+    "Volume Fat Forecast (Sell-In)": "Volume Forecast Base",
+    "WMAPE %": "WMAPE",
+    "Forecast Bias %": "Forecast Bias",
+    "Veredito S&OP": "Classe Acuracia",
+    "DOS - Dias de Cobertura": "DOS Medio Ponderado",
+    "OTIF %": "OTIF",
+    "Aderencia MPS %": "Aderencia MPS",
+    "Ocupacao Capacidade %": "Utilizacao Capacidade",
+    "Ocupacao Planta Mais Ocupada %": "Ocupacao Planta Mais Ocupada %",
+    "Saldo Projetado DRP": "Cobertura Producao vs Vendas",
+}
+for m in NEW_MEASURES:
+    MEASURE_MAP.setdefault(m, m)
+
+HARD_UNMAPPABLE = {
+    ("Medidas","Indice Baseline Estrutural"),
+    ("Medidas","Share Promo %"),
+    ("Medidas","WMAPE Estatistico %"),
+    ("Medidas","Share Promo Lift %"),
+    ("Medidas","Demanda Irrestrita (est.)"),
+    ("Medidas","Sell-Out (proxy)"),
+    ("Medidas","FVA (p.p.)"),
+    ("Medidas","Baseline Demanda"),
+    ("Medidas","Promo Lift"),
+    ("Medidas","Risco Shelf-Life R$"),
+    ("Medidas","Lotes Risco Shelf-Life (Un)"),
+    ("Medidas","Severidade S&OP"),
+    ("Medidas","Causa Raiz S&OP"),
+    ("Medidas","Acao Recomendada S&OP"),
+    ("dProduto","Classificacao_ABC"),
+    ("dProduto","Classificacao_XYZ"),
+    ("dProduto","Shelf_Life_Dias"),
+}
+
+AGG_RE = re.compile(r"^[A-Za-z_]+\((.+)\)$")
+
+def strip_agg(s):
+    m = AGG_RE.match(s.strip())
+    return m.group(1) if m else s.strip()
+
+def split_ref(s):
+    s = strip_agg(s)
+    if "." in s:
+        a, b = s.split(".", 1)
+        return a.strip(), b.strip()
+    return None, None
+
+def is_hard_unmappable(entity, prop):
+    if entity in ("fData_Quality", "Transferencia DRP"):
+        return True
+    if (entity, prop) in HARD_UNMAPPABLE:
+        return True
+    return False
+
+MAPPING = {}
+MAPPING[("dCalendario","Mes")] = ("dCalendario","Mes_Ano")
+MAPPING[("dCalendario","Nome_Mes")] = ("dCalendario","Mes_Nome")
+MAPPING[("dCalendario","Semana_ISO")] = ("dCalendario","Trimestre")
+MAPPING[("dCliente","Canal")] = ("dCanal","Canal_Venda")
+MAPPING[("dCliente","Nome_Cliente")] = ("dClientes","Nome_Cliente_Grupo")
+MAPPING[("dLocalidade","Nome_Unidade")] = ("dRegional","Regional_Comercial")
+MAPPING[("dLocalidade","Regiao")] = ("dRegional","Regional_Comercial")
+MAPPING[("dProduto","Categoria")] = ("dModelo","Categoria_Veiculo")
+MAPPING[("dProduto","Nome_Produto")] = ("dModelo","Modelo")
+MAPPING[("dProduto","SKU_ID")] = ("dModelo","ID_Modelo")
+MAPPING[("fDemanda_Forecast","Canal")] = ("dCanal","Canal_Venda")
+for old, new in MEASURE_MAP.items():
+    MAPPING[("Medidas", old)] = ("@Medidas", new)
+
+def is_removable_item(item):
+    if not isinstance(item, dict):
+        return False
+    if "queryRef" in item and isinstance(item["queryRef"], str):
+        e, p = split_ref(item["queryRef"])
+        if e is not None and is_hard_unmappable(e, p):
+            return True
+    for key in ("Column", "Measure", "Aggregation"):
+        if key in item and isinstance(item[key], dict):
+            sr = item[key].get("Expression", {}).get("SourceRef", {})
+            ent = sr.get("Entity"); prop = item[key].get("Property")
+            if ent is not None and prop is not None and is_hard_unmappable(ent, prop):
+                return True
+    if "field" in item and isinstance(item["field"], dict):
+        for key in ("Column", "Measure"):
+            if key in item["field"] and isinstance(item["field"][key], dict):
+                sr = item["field"][key].get("Expression", {}).get("SourceRef", {})
+                ent = sr.get("Entity"); prop = item["field"][key].get("Property")
+                if ent is not None and prop is not None and is_hard_unmappable(ent, prop):
+                    return True
+    return False
+
+def rebind(obj, stats):
+    if isinstance(obj, dict):
+        if "Entity" in obj and "Property" in obj:
+            key = (obj["Entity"], obj["Property"])
+            if key in MAPPING:
+                obj["Entity"], obj["Property"] = MAPPING[key]
+        if "queryRef" in obj and isinstance(obj["queryRef"], str):
+            e, p = split_ref(obj["queryRef"])
+            if e is not None and (e, p) in MAPPING:
+                ne, np_ = MAPPING[(e, p)]
+                m = AGG_RE.match(obj["queryRef"].strip())
+                if m:
+                    obj["queryRef"] = obj["queryRef"].split("(")[0] + "(" + ne + "." + np_ + ")"
+                else:
+                    obj["queryRef"] = ne + "." + np_
+        if "Name" in obj and isinstance(obj["Name"], str) and "." in obj["Name"]:
+            e, p = split_ref(obj["Name"])
+            if e is not None and (e, p) in MAPPING:
+                ne, np_ = MAPPING[(e, p)]
+                obj["Name"] = ne + "." + np_
+        for k in list(obj.keys()):
+            rebind(obj[k], stats)
+    elif isinstance(obj, list):
+        new = []
+        for item in obj:
+            if is_removable_item(item):
+                stats["removed_items"] += 1
+                continue
+            rebind(item, stats)
+            new.append(item)
+        obj[:] = new
+
+REPORT = os.path.join(EXW, "Report", "definition")
+json_files = []
+for root, _, files in os.walk(REPORT):
+    for fn in files:
+        if fn.endswith(".json"):
+            json_files.append(os.path.join(root, fn))
+
+stats = {"removed_items": 0, "files": 0}
+for fp in json_files:
+    try:
+        with open(fp, encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        continue
+    rebind(data, stats)
+    with open(fp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    stats["files"] += 1
+
+def collect_refs(vj):
+    refs = []
+    def walk(o):
+        if isinstance(o, dict):
+            if "Entity" in o and "Property" in o:
+                refs.append((o["Entity"], o["Property"]))
+            if "queryRef" in o and isinstance(o["queryRef"], str):
+                e, p = split_ref(o["queryRef"])
+                if e is not None:
+                    refs.append((e, p))
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(vj)
+    return refs
+
+MAPPED_NEW = set(MAPPING.values())
+
+def has_mappable_field(vj):
+    found = False
+    def walk(o):
+        nonlocal found
+        if isinstance(o, dict):
+            if "Entity" in o and "Property" in o:
+                if (o["Entity"], o["Property"]) in MAPPED_NEW:
+                    found = True
+            if "queryRef" in o and isinstance(o["queryRef"], str):
+                e, p = split_ref(o["queryRef"])
+                if e is not None and (e, p) in MAPPED_NEW:
+                    found = True
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(vj)
+    return found
+
+PAGES = os.path.join(REPORT, "pages")
+removed_visuals = []
+for page_dir in os.listdir(PAGES):
+    pdir = os.path.join(PAGES, page_dir)
+    if not os.path.isdir(pdir):
+        continue
+    vdir = os.path.join(pdir, "visuals")
+    if not os.path.isdir(vdir):
+        continue
+    for vd in list(os.listdir(vdir)):
+        vpath = os.path.join(vdir, vd)
+        vjson = os.path.join(vpath, "visual.json")
+        if not os.path.exists(vjson):
+            continue
+        with open(vjson, encoding="utf-8") as f:
+            vj = json.load(f)
+        orig_path = vpath.replace(EXW, EXF)
+        orig_refs = []
+        if os.path.exists(os.path.join(orig_path, "visual.json")):
+            with open(os.path.join(orig_path, "visual.json"), encoding="utf-8") as f:
+                orig_vj = json.load(f)
+            orig_refs = collect_refs(orig_vj)
+        refs = collect_refs(vj)
+        if len(orig_refs) == 0:
+            continue
+        if (not has_mappable_field(vj)) or (len(refs) == 0):
+            shutil.rmtree(vpath)
+            removed_visuals.append(vpath)
+
+with open(os.path.join(TMP, "rebind_log.txt"), "w", encoding="utf-8") as f:
+    f.write("files processed: %d\n" % stats["files"])
+    f.write("removed query items: %d\n" % stats["removed_items"])
+    f.write("removed visuals: %d\n" % len(removed_visuals))
+    for v in removed_visuals:
+        f.write(v + "\n")
+
+print("DONE. removed visuals:", len(removed_visuals))
+print("removed items:", stats["removed_items"])
+print("files:", stats["files"])
+"""
+
+================================================================================
+11. CODIGO: repack.py (completo)
+================================================================================
+"""
+import os, zipfile
+
+BASE = "C:/Users/Note HP/Desktop/Cabral/BYD/BYD_Report/BY_Reports_Power BI"
+WORK = os.path.join(BASE, "BYD_Business Cockpit_v3.pbix")
+REF  = os.path.join(BASE, "BYD_Business Cockpit.pbix")
+FINAL= os.path.join(BASE, "BYD_Business Cockpit_Final.pbix")
+EXW  = "C:/Users/Note HP/AppData/Local/Temp/opencode/ex_work"
+TMP  = "C:/Users/Note HP/AppData/Local/Temp/opencode"
+
+removed_folders=[]
+in_removed=False
+with open(os.path.join(TMP,"rebind_log.txt"), encoding="utf-8") as f:
+    for line in f:
+        line=line.strip()
+        if line.startswith("removed visuals:"):
+            in_removed=True; continue
+        if in_removed and line:
+            removed_folders.append(line)
+exclude=set()
+for fld in removed_folders:
+    rel = os.path.relpath(fld, EXW).replace("\\","/")
+    exclude.add(rel + "/visual.json")
+
+zr = zipfile.ZipFile(REF)
+zf = zipfile.ZipFile(FINAL)
+if os.path.exists(WORK):
+    os.remove(WORK)
+zw = zipfile.ZipFile(WORK, "w")
+
+for info in zr.infolist():
+    name = info.filename
+    if name.startswith("Report/"):
+        continue
+    if name == "[Content_Types].xml":
+        continue
+    if name == "DataModel":
+        continue
+    if name in exclude:
+        continue
+    data = zr.read(name)
+    zi = zipfile.ZipInfo(name, date_time=info.date_time)
+    zi.compress_type = info.compress_type
+    zi.external_attr = info.external_attr
+    zi.internal_attr = info.internal_attr
+    zi.create_system = info.create_system
+    zi.create_version = info.create_version
+    zi.extract_version = info.extract_version
+    zi.flag_bits = info.flag_bits
+    zi.volume = info.volume
+    zi.comment = info.comment
+    zw.writestr(zi, data)
+    if name == "Version":
+        ct = zf.read("[Content_Types].xml").decode("utf-8-sig").encode("utf-8")
+        zi2 = zipfile.ZipInfo("[Content_Types].xml")
+        zi2.compress_type = zipfile.ZIP_DEFLATED
+        zw.writestr(zi2, ct)
+
+for root,_,files in os.walk(os.path.join(EXW,"Report")):
+    for fn in files:
+        full = os.path.join(root, fn)
+        arc = os.path.relpath(full, EXW).replace("\\","/")
+        if arc in exclude:
+            continue
+        data = open(full,"rb").read()
+        zi = zipfile.ZipInfo(arc)
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.external_attr = 0o644 << 16
+        zw.writestr(zi, data)
+
+dm_info = [i for i in zr.infolist() if i.filename=="DataModel"][0]
+dm_data = zr.read("DataModel")
+zi = zipfile.ZipInfo("DataModel", date_time=dm_info.date_time)
+zi.compress_type = dm_info.compress_type
+zi.external_attr = dm_info.external_attr
+zi.internal_attr = dm_info.internal_attr
+zi.create_system = dm_info.create_system
+zi.create_version = dm_info.create_version
+zi.extract_version = dm_info.extract_version
+zi.flag_bits = dm_info.flag_bits
+zi.volume = dm_info.volume
+zi.comment = dm_info.comment
+zw.writestr(zi, dm_data)
+
+zw.close()
+zr.close()
+zf.close()
+"""
+
+================================================================================
+12. CODIGO: add_measures.cs (Tabular Editor)
+================================================================================
+"""
+var t = Model.Tables["@Medidas"];
+
+void Add(string name, string expr, string fmt, string folder) {
+    var m = t.AddMeasure(name, expr);
+    m.FormatString = fmt;
+    m.DisplayFolder = folder;
+}
+
+Add("Share Volume Clientes %",
+    "DIVIDE([Volume Realizado], CALCULATE([Volume Realizado], ALL(dClientes)))",
+    "0.0%", "_Medidas_Vendas_DRE");
+
+Add("Concentracao Top-3 %",
+    "DIVIDE(SUMX(TOPN(3, ADDCOLUMNS(VALUES(dClientes[Nome_Cliente_Grupo]), \"V\", [Volume Realizado]), [V], DESC), [V]), [Volume Realizado])",
+    "0.0%", "_Medidas_Vendas_DRE");
+
+Add("Contas Ativas",
+    "DISTINCTCOUNT(dClientes[ID_Cliente])",
+    "#,##0", "_Medidas_Vendas_DRE");
+
+Add("Pareto Clientes %",
+    "VAR cur = [Volume Realizado] VAR tot = CALCULATE([Volume Realizado], ALL(dClientes)) VAR ranked = FILTER(ALL(dClientes[Nome_Cliente_Grupo]), [Volume Realizado] >= cur) RETURN DIVIDE(SUMX(ranked, [Volume Realizado]), tot)",
+    "0.0%", "_Medidas_Vendas_DRE");
+
+Add("Ocupacao Planta Mais Ocupada %",
+    "MAXX(VALUES(dPlantas[ID_Planta]), [Utilizacao Capacidade])",
+    "0.0%", "_Medidas_Producao");
+
+Add("Delta Receita Produto R$",
+    "[Receita Realizada] - [Receita Ano Anterior Estimada]",
+    "\"R$\" #,##0", "_Medidas_Vendas_DRE");
+"""
+
+================================================================================
+13. CODIGO: new_measures.dax
+================================================================================
+(Ver arquivo new_measures.dax em _work_v3 - 6 medidas com DAX completo.)
+
+================================================================================
+14. VALIDACAO REALIZADA
+================================================================================
+- zip test: None (integro)
+- 87 entradas
+- DataModel: ultimo (index final), method=0 (STORED), md5 identico a referencia
+- [Content_Types].xml: declara jpg, json, dax + overrides
+- 0 erros de parse JSON (84 arquivos processados)
+- 63 visuais validos (visualType presente)
+- 6 paginas presentes e consistentes com pages.json
+- 0 referencias a tabelas antigas remanescentes (falso positivo de Entity
+  sem Property esclarecido: sao SourceRef normais onde Property e irmao)
+- removed query items: 39
+- removed visuals: 12
+
+================================================================================
+15. PASSOS MANUAIS RESTANTES
+================================================================================
+1. Abrir o v3 no Power BI Desktop.
+2. Transformar dados -> conferir fonte = BYD_DataWarehouse_StarSchema_BI-v3.xlsx;
+   se nao, alterar caminho e Atualizar.
+3. Adicionar 6 medidas (Tabular Editor: comando no runbook, ou colar DAX).
+4. Validar visuais por pagina; ajustar titulos/eixos/slicers.
+5. Substituir asset "Nestle_Corporate_DSP_Control_*.json" pela identidade BYD.
+6. Confirmar valores de dMetas.
+
+================================================================================
+16. OBSERVACOES DE DADOS
+================================================================================
+- Fato_Producao_Industrial: apenas PLT01/PLT02/PLT03 -> Share Producao
+  Importada (PLT00) fica em branco.
+- Fato_MarketShare_Concorrencia: apenas Out/25 e Out/26 -> filtrar data.
+- Fato_Global_BYD: mistura mensal/trimestral/anual -> medidas filtram por
+  Tipo_Registro.
+- Fato_Global_BYD: 8 linhas com celula vazia (Variacao_YoY_Pct/Fonte).
+- dMetas nao existe na v3 -> criar como tabela DAX.
+
+================================================================================
+17. ABORDAGEM SEGURA RECOMENDADA (PBIP / COPIAR-COLAR)
+================================================================================
+O arquivo gerado por zip-surgery (BYD_Business Cockpit_v3.pbix) pode nao abrir em
+alguns ambientes, pois o Power BI valida a estrutura OPC de forma estrita.
+O caminho nativo e seguro:
+
+  Opcao A - Formato PBIP:
+    1. No Power BI Desktop: Arquivo > Salvar como > Arquivos de projeto do
+       Power BI (*.pbip) para ambos os relatorios.
+    2. A pasta .Report e a pasta .SemanticModel ficam em texto puro
+       (JSON/TMDL), sem compactacao binaria OPC nem SecurityBindings.
+    3. Rodar os scripts de substituicao de JSON (rebind.py adaptado) sobre a
+       pasta .Report.
+    4. Abrir a pasta .pbip no Power BI Desktop.
+
+  Opcao B - Copiar/colar visuais entre janelas:
+    1. Abrir BYD_Business Cockpit.pbix (modelo valido) em uma janela.
+    2. Abrir BYD_Business Cockpit_Final.pbix em outra janela.
+    3. Em cada pagina do Final: Ctrl+A, Ctrl+C; na janela do modelo: Ctrl+V.
+    4. Salvar como BYD_Business Cockpit_v3.pbix.
+    Os visuais aparecem com alerta de campo ausente (esperado antes do mapeamento),
+    mas o arquivo salva e reabre sem corromper.
+    Em seguida aplicar o Mapeamento (Secao 6) nos 63 visuais e excluir os 12
+    listados em rebind_log.txt.
+
+  Correcao na medida Concentracao Top-3 %:
+    Denominador alterado para CALCULATE([Volume Realizado], ALL(dClientes))
+    (ver new_measures.dax e add_measures.cs atualizados).
+
+  Adicionar as 6 medidas: rodar add_measures.cs via Tabular Editor ou colar
+  de new_measures.dax. Verificacao: medidas em _Medidas_Vendas_DRE e
+  _Medidas_Producao sem icone de erro amarelo.
+
+  Religar campos: substituir campos com erro nos 63 visuais seguindo o
+  Mapeamento (Secao 6) e excluir os 12 visuais sem equivalencia.
+  Verificacao: todos os visuais renderizam dados da v3 sem "Nao e possivel
+  exibir o visual".
+
+================================================================================
+FIM DA DOCUMENTACAO
+================================================================================
+"""

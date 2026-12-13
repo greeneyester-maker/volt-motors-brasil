@@ -1,0 +1,15 @@
+﻿Tabela_Dimensao_1	Chave_Primaria_PK	Tabela_Fato_Muitos	Chave_Estrangeira_FK	Cardinalidade	Direcao_Filtro	Regra_Calculo_DAX
+dCalendario	ID_Data	Fato_Vendas_SOP_DRE	ID_Data	1 : *	Única (Dim -> Fato)	Filtrar Flag_Realizado = 'Realizado' para YTD/MoM; 'Forecast' para S&OP futuro
+dCalendario	ID_Data	Fato_Producao_Industrial	ID_Data	1 : *	Única (Dim -> Fato)	Cruzar Producao_Realizada vs Volume_Realizado de Vendas
+dCalendario	ID_Data	Fato_Logistica_Estoque	ID_Data	1 : *	Única (Dim -> Fato)	DOS = DIVIDE(SUM(Estoque_Patio_Unidades), SUM(Demanda_Diaria_Media))
+dCalendario	ID_Data	Fato_MarketShare_Concorrencia	ID_Data	1 : *	Única (Dim -> Fato)	Share = DIVIDE(SUM(Emplacamentos_Geral), SUM(Mercado_Total_Geral_Mes))
+dCalendario	ID_Data	Fato_Global_BYD	ID_Data	1 : *	Única (Dim -> Fato)	Filtrar sempre Tipo_Registro = 'Mensal_NEV' para evitar soma duplicada
+dModelo	ID_Modelo	Fato_Vendas_SOP_DRE	ID_Modelo	1 : *	Única (Dim -> Fato)	Permite fatiar por Familia_Linha, Propulsao e Origem_Producao
+dModelo	ID_Modelo	Fato_Producao_Industrial	ID_Modelo	1 : *	Única (Dim -> Fato)	Vincula produção fabril ao portfólio comercializado
+dModelo	ID_Modelo	Fato_Logistica_Estoque	ID_Modelo	1 : *	Única (Dim -> Fato)	Permite calcular cobertura de estoque (DOS) por SKU/Modelo
+dClientes	ID_Cliente	Fato_Vendas_SOP_DRE	ID_Cliente	1 : *	Única (Dim -> Fato)	Sem colunas de texto redundantes de Regional/Canal (evita ambiguidade)
+dRegional	ID_Regional	Fato_Vendas_SOP_DRE	ID_Regional	1 : *	Única (Dim -> Fato)	Única fonte de filtro geográfico para Vendas e Logística
+dRegional	ID_Regional	Fato_Logistica_Estoque	ID_Regional	1 : *	Única (Dim -> Fato)	Permite cruzar Demanda Regional vs Estoque em Pátio/Trânsito
+dPlantas	ID_Planta	Fato_Producao_Industrial	ID_Planta	1 : *	Única (Dim -> Fato)	Separa Campinas (PLT01), Manaus (PLT02) e Camaçari (PLT03)
+dCanal	ID_Canal	Fato_Vendas_SOP_DRE	ID_Canal	1 : *	Única (Dim -> Fato)	Única fonte de filtro de Canal (B2C, B2B Frotas, B2G Pesados)
+dConcorrentes	ID_Montadora	Fato_MarketShare_Concorrencia	ID_Montadora	1 : *	Única (Dim -> Fato)	Isola Flag_BYD = 'BYD' vs 'Concorrente' sem filtro de texto manual

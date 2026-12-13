@@ -1,0 +1,15 @@
+﻿ID_Modelo	Modelo	Marca	Familia_Linha	Categoria_Veiculo	Segmento	Propulsao	Origem_Producao	ID_Planta_Principal	Preco_Publico_BRL	Custo_Padrao_Unit_BRL	Margem_Bruta_Padrao_Pct
+MOD01	BYD Dolphin Mini	BYD	Ocean	Automóveis & Comerciais Leves	Hatch Subcompacto	BEV (100% Elétrico)	Nacional (Camaçari/BA)	PLT03	118800	93258	0.215
+MOD02	BYD Dolphin	BYD	Ocean	Automóveis & Comerciais Leves	Hatch Compacto	BEV (100% Elétrico)	Nacionalização Camaçari	PLT03	159800	124644	0.22
+MOD03	BYD Dolphin Plus	BYD	Ocean	Automóveis & Comerciais Leves	Hatch Compacto Esportivo	BEV (100% Elétrico)	Importado (China)	PLT00	184800	141372	0.235
+MOD04	BYD Song Pro DM-i	BYD	Dynasty	Automóveis & Comerciais Leves	SUV Médio	PHEV (Super Híbrido)	Nacional (Camaçari/BA)	PLT03	194800	148048	0.24
+MOD05	BYD Song Plus DM-i	BYD	Dynasty	Automóveis & Comerciais Leves	SUV Médio Premium	PHEV (Super Híbrido)	Nacionalização Camaçari	PLT03	244800	182376	0.255
+MOD06	BYD King DM-i	BYD	Dynasty	Automóveis & Comerciais Leves	Sedã Médio	PHEV (Super Híbrido)	Nacional (Camaçari/BA)	PLT03	175800	135366	0.23
+MOD07	BYD Yuan Pro	BYD	Dynasty	Automóveis & Comerciais Leves	SUV Compacto	BEV (100% Elétrico)	Importado (China)	PLT00	182800	141670	0.225
+MOD08	BYD Yuan Plus	BYD	Dynasty	Automóveis & Comerciais Leves	SUV Médio	BEV (100% Elétrico)	Importado (China)	PLT00	235800	178029	0.245
+MOD09	BYD Seal	BYD	Ocean	Automóveis & Comerciais Leves	Sedã Esportivo Premium	BEV (100% Elétrico)	Importado (China)	PLT00	299800	218854	0.27
+MOD10	BYD Shark	BYD	Off-Road / Picape	Automóveis & Comerciais Leves	Picape Média	DMO (Híbrida Off-Road)	Importado (China)	PLT00	379800	279153	0.265
+MOD11	BYD Tan EV	BYD	Dynasty	Automóveis & Comerciais Leves	SUV Grande 7 Lugares	BEV (100% Elétrico)	Importado (China)	PLT00	536800	383812	0.285
+MOD12	BYD Han EV	BYD	Dynasty	Automóveis & Comerciais Leves	Sedã Executivo Luxo	BEV (100% Elétrico)	Importado (China)	PLT00	559800	397458	0.29
+MOD13	Chassis Ônibus Elétrico (D9W/K9)	BYD	Comerciais Pesados	Comerciais Pesados	Ônibus Urbano / Rodoviário	BEV (100% Elétrico)	Nacional (Campinas/SP + Manaus/AM)	PLT01	1450000	1073000	0.26
+MOD14	Caminhão Elétrico (eT35/eT75)	BYD	Comerciais Pesados	Comerciais Pesados	Caminhão Urbano VUC/Médio	BEV (100% Elétrico)	Importado / Projeto Planta 4	PLT04	490000	372400	0.24

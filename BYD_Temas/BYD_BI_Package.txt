@@ -1,0 +1,94 @@
+{
+  "name": "BYD Brasil — Tema Executivo 360º",
+  "dataColors": [
+    "#0033A0", "#C8A22C", "#2E7D32", "#0277BD", "#6A4C93",
+    "#EF6C00", "#C62828", "#00838F", "#5D4037", "#455A64",
+    "#AD1457", "#558B2F", "#4527A0", "#F9A825"
+  ],
+  "background": "#F4F6F9",
+  "foreground": "#1A1A1A",
+  "tableAccent": "#0033A0",
+  "good": "#2E7D32",
+  "neutral": "#9E9E9E",
+  "bad": "#C62828",
+  "maximum": "#0033A0",
+  "minimum": "#B0BEC5",
+  "null": "#808080",
+  "textClasses": {
+    "title":     { "fontFace": "Segoe UI Semibold", "fontSize": 15, "color": "#0033A0" },
+    "label":     { "fontFace": "Segoe UI",          "fontSize": 10, "color": "#424242" },
+    "callout":   { "fontFace": "Segoe UI Semibold", "fontSize": 32, "color": "#1A1A1A" },
+    "bigLabel":  { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0033A0" }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          { "show": true, "color": { "solid": { "color": "#F4F6F9" } }, "transparency": 0 }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          { "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }
+        ],
+        "border": [
+          { "show": true, "color": { "solid": { "color": "#E3E8EF" } }, "radius": 8, "width": 1 }
+        ],
+        "title": [
+          { "show": true, "fontFace": "Segoe UI Semibold", "fontSize": 13,
+            "color": { "solid": { "color": "#0033A0" } },
+            "background": { "solid": { "color": "#FFFFFF" } }, "alignment": "left" }
+        ],
+        "header": [
+          { "show": true, "fontFace": "Segoe UI Semibold", "fontSize": 10,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "background": { "solid": { "color": "#0033A0" } } }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": { "solid": { "color": "#0033A0" } } }
+        ],
+        "categoryLabels": [
+          { "fontFace": "Segoe UI", "fontSize": 10, "color": { "solid": { "color": "#616161" } } }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "categoryAxis": [
+          { "show": true, "fontFace": "Segoe UI", "fontSize": 10, "color": { "solid": { "color": "#616161" } } }
+        ],
+        "valueAxis": [
+          { "show": true, "fontFace": "Segoe UI", "fontSize": 10, "color": { "solid": { "color": "#616161" } } }
+        ]
+      }
+    },
+    "barChart": {
+      "*": {
+        "categoryAxis": [
+          { "show": true, "fontFace": "Segoe UI", "fontSize": 10, "color": { "solid": { "color": "#616161" } } }
+        ],
+        "valueAxis": [
+          { "show": true, "fontFace": "Segoe UI", "fontSize": 10, "color": { "solid": { "color": "#616161" } } }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "total": [
+          { "show": true, "fontFace": "Segoe UI Semibold", "fontSize": 10,
+            "color": { "solid": { "color": "#0033A0" } },
+            "background": { "solid": { "color": "#EEF2F8" } } }
+        ],
+        "rowHeaders": [
+          { "fontFace": "Segoe UI", "fontSize": 10, "color": { "solid": { "color": "#424242" } } }
+        ]
+      }
+    }
+  }
+}

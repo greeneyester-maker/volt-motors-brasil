@@ -1,0 +1,11 @@
+﻿ID_Montadora	Montadora	Grupo_Automotivo	Origem_Matriz	Foco_Eletrificacao	Flag_BYD
+MNT01	FIAT	Stellantis	Itália / Holanda	Híbrido Leve (Bio-Hybrid)	Concorrente
+MNT02	VOLKSWAGEN	VW Group	Alemanha	Combustão / Flex	Concorrente
+MNT03	GENERAL MOTORS	GM	Estados Unidos	Combustão / BEV Importado	Concorrente
+MNT04	BYD	BYD Auto	China	100% NEV (BEV + PHEV)	BYD
+MNT05	HYUNDAI	Hyundai Motor	Coreia do Sul	Combustão / Flex	Concorrente
+MNT06	TOYOTA	Toyota Motor	Japão	Híbrido Pleno (HEV Flex)	Concorrente
+MNT07	GWM	Great Wall Motor	China	100% NEV (HEV + PHEV + BEV)	Concorrente
+MNT08	RENAULT	Renault Group	França	Combustão / BEV Compacto	Concorrente
+MNT09	JEEP	Stellantis	Estados Unidos	Combustão / Híbrido Leve	Concorrente
+MNT10	HONDA	Honda Motor	Japão	Combustão / HEV Importado	Concorrente

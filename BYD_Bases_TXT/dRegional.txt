@@ -1,0 +1,6 @@
+﻿ID_Regional	Regional_Comercial	Estados_Cobertos	Hub_Logistico_Principal	Qtd_Lojas_Auto_Oficial	Qtd_Lojas_Comerciais_B2B	Lead_Time_Medio_Dias
+REG01	São Paulo Capital & Interior	SP	Porto de Santos / Pátio Cariacica-SP	62	24	4
+REG02	Sudeste Ex-SP (RJ/MG/ES)	RJ, MG, ES	Porto de Vitória-ES / Hub Betim-MG	44	18	5
+REG03	Sul (PR/SC/RS)	PR, SC, RS	Porto de Paranaguá-PR / Itajaí-SC	42	16	6
+REG04	Nordeste (Hub Camaçari)	BA, PE, CE, RN, PB, AL, SE, MA, PI	Complexo Camaçari-BA / Porto Suape-PE	31	10	3
+REG05	Centro-Oeste & Norte	DF, GO, MT, MS, PA, AM, TO, RO, AC, AP, RR	CD Anápolis-GO / Hub Manaus-AM	25	10	8

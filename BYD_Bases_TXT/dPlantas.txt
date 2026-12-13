@@ -1,0 +1,6 @@
+﻿ID_Planta	Nome_Planta	Cidade	UF	Pais	Ano_Inicio	Status_Operacional	Capacidade_Nominal_Ano	Empregos_Diretos	Escopo_Produtivo
+PLT00	Hub Exportação China (Shenzhen/Xi'an/Changsha)	Shenzhen	CN	China	2003	Ativa (Fornecimento CBU/SKD)	4500000	900000	Fornecimento global de modelos importados e kits SKD
+PLT01	Planta Campinas (Chassis & Solar)	Campinas	SP	Brasil	2015	Ativa (Capacidade Máxima)	2000	850	Chassis de ônibus 100% elétricos e módulos fotovoltaicos
+PLT02	Planta Manaus (Baterias LFP)	Manaus	AM	Brasil	2020	Ativa	2500	320	Baterias de fosfato de ferro-lítio (LFP) para ônibus
+PLT03	Complexo Industrial de Camaçari	Camaçari	BA	Brasil	2025	Ativa (Em Nacionalização)	300000	9500	Automóveis BEV/PHEV (Dolphin Mini, King, Song Pro) + Soldagem/Pintura
+PLT04	Nova Planta Comerciais (Projeto)	A Definir (SP/MG/RJ)	ND	Brasil	2028	Em Negociação	6500	2000	Ônibus, caminhões e vans elétricas (Investimento R$ 1 Bi)

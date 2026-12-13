@@ -1,0 +1,4 @@
+﻿ID_Cenario	Nome_Cenario	Premissa_Nacionalizacao_Camacari	Impacto_Receita_BRL	Impacto_Margem_p_p	DOS_Projetado	Recomendacao_Executiva
+CEN01	Base Oficial (Atual)	52% nacionalização em Out/26; soldagem/pintura em testes	0	0.0	34.5	Manter ramp-up Camaçari e priorizar mix Dolphin Mini/Song Pro
+CEN02	Aceleração Nacionalização 2027	70% conteúdo local em Camaçari + isenção imposto importação	420000000	0.038	26.0	Recomendado: reduz exposição cambial e lead time marítimo em 18 dias
+CEN03	Expansão Rede 250 Lojas + B2B	Abertura de 46 novas lojas no interior + crescimento locadoras	680000000	0.015	29.5	Viável com reforço de estoque regulador nos hubs Sul e Centro-Oeste

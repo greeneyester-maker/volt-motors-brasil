@@ -1,0 +1,20 @@
+﻿ID_Cliente	Nome_Cliente_Grupo	Tipo_Cliente	ID_Canal_Padrao	ID_Regional_Sede	Qtd_Lojas_Operadas	Tier_Estrategico	Desconto_Contratual_Pct	Prazo_Pagamento_Dias
+CLI01	Grupo Dahruj BYD	Grupo Concessionário	CAN01	REG01	22	Tier 1 - Diamond	0.0	7
+CLI02	Grupo Saga BYD	Grupo Concessionário	CAN01	REG05	20	Tier 1 - Diamond	0.0	7
+CLI03	Grupo Itavema / Eurobike BYD	Grupo Concessionário	CAN01	REG01	24	Tier 1 - Diamond	0.0	7
+CLI04	Grupo Original / Sinal BYD	Grupo Concessionário	CAN01	REG01	16	Tier 2 - Gold	0.0	7
+CLI05	Grupo Carmais / Parvi BYD	Grupo Concessionário	CAN01	REG04	31	Tier 1 - Diamond	0.0	7
+CLI06	Grupo Via Porto / Servopa BYD	Grupo Concessionário	CAN01	REG03	28	Tier 1 - Diamond	0.0	7
+CLI07	Grupo Barigui / DVA BYD	Grupo Concessionário	CAN01	REG03	14	Tier 2 - Gold	0.0	7
+CLI08	Grupo Águia Branca / Líder BYD	Grupo Concessionário	CAN01	REG02	26	Tier 1 - Diamond	0.0	7
+CLI09	Grupo Bamaq / Valence BYD	Grupo Concessionário	CAN01	REG02	18	Tier 2 - Gold	0.0	7
+CLI10	Grupo Navesa / Canopus BYD	Grupo Concessionário	CAN01	REG05	5	Tier 3 - Silver	0.0	7
+CLI11	Localiza Rent a Car S.A.	Locadora Nacional	CAN02	REG02	0	Key Account B2B	0.075	30
+CLI12	Movida Participações S.A.	Locadora Nacional	CAN02	REG01	0	Key Account B2B	0.07	30
+CLI13	Unidas / Ouro Verde Frotas	Locadora & Terceirização	CAN02	REG03	0	Key Account B2B	0.065	30
+CLI14	99 / Uber Frotas Parceiras (Vammo/Kovi)	Mobilidade por Aplicativo	CAN02	REG01	0	Key Account B2B	0.055	21
+CLI15	Frotistas Corporativos & Energia (CPFL/Enel)	Frota Corporativa	CAN02	REG04	0	Corporate B2B	0.045	30
+CLI16	Vendas Diretas PCD / Taxistas / Produtor Rural	Venda Direta Especial	CAN02	REG05	0	Direta Especial	0.035	14
+CLI17	Prefeitura de São Paulo / SPTrans Operadores	Governo / Transporte Urbano	CAN03	REG01	0	Key Account Gov	0.03	45
+CLI18	Operadores Transporte Urbano (RJ/BH/Curitiba/BA)	Transporte Coletivo	CAN03	REG02	0	Corporate Heavy	0.025	45
+CLI19	Operadores Logística & Bebidas (Ambev/JSL)	Logística Pesada B2B	CAN03	REG03	0	Corporate Heavy	0.04	30

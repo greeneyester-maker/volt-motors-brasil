@@ -1,0 +1,15 @@
+﻿ID_Data	ID_Modelo	Tipo_Registro	Escopo_Geografico	Item_Descricao	Volume_Global_Unidades	Variacao_YoY_Pct	Fonte_NotebookLM
+202601	TODOS	Mensal_NEV	Global	Vendas Globais NEV Jan/2026	210051		BYD Global (@BYDGlobal) / Tridens
+202602	TODOS	Mensal_NEV	Global	Vendas Globais NEV Fev/2026	190190		Tridens (Jul/2026)
+202603	TODOS	Mensal_NEV	Global	Vendas Globais NEV Mar/2026	300222		Tridens (Jul/2026)
+202604	TODOS	Mensal_NEV	Global	Vendas Globais NEV Abr/2026	321123		Tridens (Jul/2026)
+202605	TODOS	Mensal_NEV	Global	Vendas Globais NEV Mai/2026	383453		Tridens (Jul/2026)
+202606	TODOS	Mensal_NEV	Global	Vendas Globais NEV Jun/2026 (201.472 BEV + 195.820 PHEV)	403472		Tridens (Jul/2026)
+202609	TODOS	Trimestral_NEV	Global	Vendas Globais NEV 3T26 (Jul–Set/2026)	1320000	0.187	Fast Company Brasil (Nov/2026)
+202610	TODOS	Mensal_NEV	Global	Vendas Globais NEV Out/2026 (Recorde Anual)	490168	0.11	Fast Company Brasil (Nov/2026)
+202606	TODOS	Semestral_Exportacao	Fora da China	Exportações Globais 1S26 (43,8% do total)	792256	0.707	Tridens (Jul/2026)
+202512	TODOS	Anual_NEV	Global	Total Global BYD 2025	4602436		Tridens (Jul/2026)
+202512	MOD04	Anual_Modelo	Global	BYD Song (Família Dynasty)	788003	-0.2091	Tridens (Jul/2026)
+202512	MOD06	Anual_Modelo	Global	BYD Qin / King (Família Dynasty)	661090	-0.0972	Tridens (Jul/2026)
+202512	MOD01	Anual_Modelo	Global	BYD Seagull / Dolphin Mini (Família Ocean)	529537	0.1048	Tridens (Jul/2026)
+202512	TODOS	Anual_Submarcas	Global	Marcas Luxo/Off-Road (Denza + Yangwang + Fang Cheng Bao)	400000		Tridens (Jul/2026)

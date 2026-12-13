@@ -1,0 +1,14 @@
+// Tabela calculada dMetas (criar via "Nova Tabela" no Power BI Desktop)
+// ou via Tabular Editor: Model.AddCalculatedTable("dMetas", <expressao>)
+dMetas =
+DATATABLE(
+    "Indicador", STRING,
+    "Meta", DOUBLE,
+    {
+        {"Margem Bruta", 0.215},
+        {"OEE", 0.85},
+        {"OTIF", 0.95},
+        {"Nacionalizacao", 0.52},
+        {"Aderencia MPS", 0.95}
+    }
+)

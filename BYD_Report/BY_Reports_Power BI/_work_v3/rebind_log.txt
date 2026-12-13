@@ -1,0 +1,15 @@
+files processed: 84
+removed query items: 39
+removed visuals: 12
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\3515c2d6e703e4098230\visuals\3f1b6e58d3db10630826
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\2e79076f9b63d1c32422
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\4a83f1f8ec802777cd43
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\81c105f922d9b28ee880
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\8938725a253b0c1cde2a
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\973648fdbc9a2c831e76
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\e4fddd84cb000303ba0c
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\ec6ba7878c3a0a630da6
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\41666018c2143b596175\visuals\f01927526d883481c020
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\7d5bd530e0e4aaa2e623\visuals\5792440004d0668e85bb
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\89c5e1bdee946d61a1a9\visuals\062fbfd2c5678a56be40
+C:/Users/Note HP/AppData/Local/Temp/opencode\ex_work\Report\definition\pages\9ea9fe8f3d01c6270a69\visuals\5f6e326e0800c20086a4
