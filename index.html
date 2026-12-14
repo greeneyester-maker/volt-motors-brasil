@@ -102,8 +102,8 @@
   .stat-pill strong { color: var(--volt-cyan); font-weight: 700; }
   .stat-pill span { color: var(--text-secondary); }
 
-  .content { padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 18px; }
-  .tab-pane { display: none; flex-direction: column; gap: 18px; }
+  .content { padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 24px; }
+  .tab-pane { display: none; flex-direction: column; gap: 24px; }
   .tab-pane.active { display: flex; }
 
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
@@ -129,10 +129,10 @@
     background: var(--bg-card); border: none; border-radius: 16px; padding: 16px;
     box-shadow: 0 4px 12px rgba(0,0,0,.05);
     transition: box-shadow 200ms ease;
-    display: flex; flex-direction: column; gap: 16px;
+    display: flex; flex-direction: column; gap: 24px;
   }
   .panel:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); }
-  .panel-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 4px; }
   .panel-head h3 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
   .panel-head span { font-size: 11px; color: var(--text-muted); }
 
@@ -156,7 +156,7 @@
     box-shadow: 0 10px 25px rgba(0,0,0,.18); display: none; line-height: 1.45;
   }
 
-  .scen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .scen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
   .scen-card {
     background: var(--bg-card); border: none; border-radius: 16px; padding: 16px;
     box-shadow: 0 4px 12px rgba(0,0,0,.05);
